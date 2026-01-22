@@ -62,7 +62,6 @@ func InitAPIRoutes() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		response.Success(w, http.StatusOK, "Welcome to Kasir API", map[string]any{
 			"version":       "1.0",
-			"endpoints":     []string{"/api/products", "/health"},
 			"documentation": "https://documenter.getpostman.com/view/38960737/2sBXVkAoxo",
 		})
 	})
