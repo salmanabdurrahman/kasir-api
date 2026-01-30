@@ -14,7 +14,7 @@ import (
 func GetAllProducts(w http.ResponseWriter, r *http.Request) {
 	var products []models.Product
 
-	result := config.DB.Find(&products)
+	result := config.DB.Preload("Category").Find(&products)
 	if result.Error != nil {
 		response.Error(w, http.StatusInternalServerError, "Failed to retrieve products")
 		return
@@ -34,7 +34,7 @@ func GetProductByID(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var product models.Product
-	result := config.DB.First(&product, id)
+	result := config.DB.Preload("Category").First(&product, id)
 	if result.Error != nil {
 		response.Error(w, http.StatusNotFound, "Product not found")
 		return
