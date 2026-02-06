@@ -7,6 +7,7 @@ import (
 )
 
 func InitAPIRoutes() {
+	// Product routes
 	http.HandleFunc("/api/products", func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
 		case http.MethodGet:
@@ -31,6 +32,7 @@ func InitAPIRoutes() {
 		}
 	})
 
+	// Category routes
 	http.HandleFunc("/api/categories", func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
 		case http.MethodGet:
@@ -55,6 +57,7 @@ func InitAPIRoutes() {
 		}
 	})
 
+	// Transaction routes
 	http.HandleFunc("/api/transactions", func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
 		case http.MethodGet:
@@ -75,10 +78,31 @@ func InitAPIRoutes() {
 		}
 	})
 
+	// Report routes
+	http.HandleFunc("/api/report/today", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			handlers.GetTodayReport(w, r)
+		default:
+			response.Error(w, http.StatusMethodNotAllowed, "Method not allowed")
+		}
+	})
+
+	http.HandleFunc("/api/report", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			handlers.GetReportByDateRange(w, r)
+		default:
+			response.Error(w, http.StatusMethodNotAllowed, "Method not allowed")
+		}
+	})
+
+	// Health check route
 	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		response.Success(w, http.StatusOK, "Server Running with Postgres", nil)
 	})
 
+	// Root route
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		response.Success(w, http.StatusOK, "Welcome to Kasir API", map[string]any{
 			"version":       "1.0",
