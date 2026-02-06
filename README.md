@@ -1,6 +1,6 @@
 # Kasir API
 
-Kasir API adalah sistem point of sale (kasir) RESTful API yang dibangun menggunakan Go (Golang). API ini menyediakan fitur manajemen produk dan kategori untuk sistem kasir dengan menggunakan PostgreSQL sebagai database.
+Kasir API adalah sistem point of sale (kasir) RESTful API yang dibangun menggunakan Go (Golang). API ini menyediakan fitur manajemen produk, kategori, transaksi, dan laporan penjualan untuk sistem kasir dengan menggunakan PostgreSQL sebagai database.
 
 ## Prasyarat
 
@@ -80,7 +80,7 @@ go build -o bin/kasir-api cmd/api/main.go
 Jalankan binary:
 
 ```bash
-./bin/kasir-api
+./kasir-api
 ```
 
 ## Struktur Proyek
@@ -95,10 +95,16 @@ kasir-api/
 │   │   └── database.go          # Koneksi database PostgreSQL
 │   ├── handlers/
 │   │   ├── category_handler.go  # Handler untuk kategori
-│   │   └── product_handler.go   # Handler untuk produk
+│   │   ├── product_handler.go   # Handler untuk produk
+│   │   ├── transaction_handler.go # Handler untuk transaksi
+│   │   └── report_handler.go    # Handler untuk laporan
 │   ├── models/
 │   │   ├── category.go          # Model kategori
-│   │   └── product.go           # Model produk
+│   │   ├── product.go           # Model produk
+│   │   ├── transaction.go       # Model transaksi
+│   │   ├── transaction_detail.go # Model detail transaksi
+│   │   ├── checkout_item.go     # DTO untuk item checkout
+│   │   └── checkout_request.go  # DTO untuk request checkout
 │   ├── routes/
 │   │   └── api.go               # Definisi routes API
 │   ├── seeders/
@@ -110,3 +116,32 @@ kasir-api/
 ├── go.mod                       # Go module dependencies
 └── README.md                    # Dokumentasi proyek
 ```
+
+## API Endpoints
+
+### Products
+- `GET /api/products` - Get all products (with optional ?name= filter)
+- `GET /api/products/{id}` - Get product by ID
+- `POST /api/products` - Create new product
+- `PUT /api/products/{id}` - Update product
+- `DELETE /api/products/{id}` - Delete product
+
+### Categories
+- `GET /api/categories` - Get all categories
+- `GET /api/categories/{id}` - Get category by ID
+- `POST /api/categories` - Create new category
+- `PUT /api/categories/{id}` - Update category
+- `DELETE /api/categories/{id}` - Delete category
+
+### Transactions
+- `GET /api/transactions` - Get all transactions
+- `GET /api/transactions/{id}` - Get transaction by ID with details
+- `POST /api/transactions` - Create new transaction (checkout)
+
+### Reports
+- `GET /api/report/hari-ini` - Get today's sales report
+- `GET /api/report?start_date=2026-01-01&end_date=2026-02-01` - Get sales report by date range
+
+### Health & Info
+- `GET /health` - Check server health
+- `GET /` - API information
