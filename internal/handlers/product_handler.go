@@ -12,11 +12,23 @@ import (
 
 // Function to get all products
 func GetAllProducts(w http.ResponseWriter, r *http.Request) {
-	var products []models.Product
+	name := r.URL.Query().Get("name")
 
-	result := config.DB.Preload("Category").Find(&products)
+	var products []models.Product
+	query := config.DB.Preload("Category")
+
+	if name != "" {
+		query = query.Where("name ILIKE ?", "%"+name+"%")
+	}
+
+	result := query.Find(&products)
 	if result.Error != nil {
 		response.Error(w, http.StatusInternalServerError, "Failed to retrieve products")
+		return
+	}
+
+	if result.RowsAffected == 0 {
+		response.Error(w, http.StatusNotFound, "Product not found")
 		return
 	}
 
