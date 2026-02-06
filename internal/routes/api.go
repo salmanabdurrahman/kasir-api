@@ -55,6 +55,26 @@ func InitAPIRoutes() {
 		}
 	})
 
+	http.HandleFunc("/api/transactions", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			handlers.GetAllTransactions(w, r)
+		case http.MethodPost:
+			handlers.CreateTransaction(w, r)
+		default:
+			response.Error(w, http.StatusMethodNotAllowed, "Method not allowed")
+		}
+	})
+
+	http.HandleFunc("/api/transactions/", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			handlers.GetTransactionByID(w, r)
+		default:
+			response.Error(w, http.StatusMethodNotAllowed, "Method not allowed")
+		}
+	})
+
 	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		response.Success(w, http.StatusOK, "Server Running with Postgres", nil)
 	})

@@ -14,7 +14,7 @@ func main() {
 	config.ConnectDatabase()
 
 	// Migrate the database schema
-	config.DB.AutoMigrate(&models.Product{})
+	config.DB.AutoMigrate(&models.Product{}, &models.Category{}, &models.Transaction{}, &models.TransactionDetail{})
 	fmt.Println("Database migrated successfully!")
 
 	// Load seed data
